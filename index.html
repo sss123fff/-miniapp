@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+  body { background:#111; color:#fff; font-family:sans-serif; text-align:center; }
+  #img { width:220px; height:220px; border-radius:50%; cursor:pointer; }
+  #score { font-size:28px; margin:10px; }
+  button { padding:10px 20px; font-size:16px; margin:5px; }
+</style>
+</head>
+<body>
+  <h1>🔥 Порно Кликер 🔥</h1>
+  <div id="score">0</div>
+  <img id="img" src="1.jpg" onclick="clickIt()">
+  <br>
+  <button onclick="buy(10, 'Дрочка +1')">Дрочка (10)</button>
+  <button onclick="buy(50, 'Минет +5')">Минет (50)</button>
+  <button onclick="buy(200, 'Секс +20')">Секс (200)</button>
+  <script>
+    const tg = window.Telegram.WebApp;
+    tg.expand();
+    const images = ["1.jpg", "2.jpg", "3.jpg", "4.jpg"];
+    let idx = 0, score = 0, perClick = 1;
+    const scoreEl = document.getElementById('score');
+    const imgEl = document.getElementById('img');
+    function clickIt() {
+      score += perClick; scoreEl.textContent = score;
+      idx = (idx + 1) % images.length; imgEl.src = images[idx];
+    }
+    function buy(cost, name) {
+      if (score >= cost) { score -= cost; perClick += cost/10; scoreEl.textContent = score; alert('Куплено: ' + name); }
+      else alert('Не хватает!');
+    }
+  </script>
+</body>
+</html>
